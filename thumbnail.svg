@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Roach Review: Sky Court</title>
+  <desc id="desc">Original pixel-art cover for a long-form flying game, created by lewisbevo12.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#10172f"/><stop offset=".55" stop-color="#365a7a"/><stop offset="1" stop-color="#c48a75"/></linearGradient>
+    <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#333d4d"/><stop offset="1" stop-color="#111824"/></linearGradient>
+    <pattern id="scan" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 7.5H8" stroke="#fff" stroke-opacity=".045"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#sky)"/>
+  <circle cx="870" cy="154" r="82" fill="#ffe4a0"/>
+  <path d="M0 340 160 254 286 326 418 210 540 330 682 236 812 327 968 231 1200 340V630H0Z" fill="#414264"/>
+  <path d="M0 406 175 314 295 390 447 288 583 398 730 300 878 392 1010 288 1200 403V630H0Z" fill="#282c46"/>
+  <path d="M0 470 185 380 342 475 512 357 682 476 840 366 1005 454 1134 375 1200 422V630H0Z" fill="url(#ground)"/>
+  <g fill="#f2ca7d" opacity=".8">
+    <path d="M693 395V272l48-56 52 56v123h-25v-89h-50v89z"/>
+    <rect x="716" y="238" width="14" height="157"/><rect x="756" y="224" width="13" height="171"/>
+    <path d="M665 315h184v12H665zM689 335h146v10H689z"/>
+    <path d="M839 340V287h95v53h-18v-34h-16v34h-17v-34h-18v34z"/>
+  </g>
+  <g fill="#ffd447">
+    <rect x="70" y="492" width="15" height="8"/><rect x="132" y="526" width="11" height="8"/><rect x="243" y="483" width="14" height="7"/>
+    <rect x="390" y="535" width="10" height="7"/><rect x="564" y="500" width="14" height="8"/><rect x="1024" y="512" width="13" height="8"/>
+  </g>
+  <!-- Original roach pilot in a jet-powered chair -->
+  <g transform="translate(936 358)">
+    <path d="M-7-42 168-82 135-28 89 20 22-8z" fill="#c73240"/>
+    <path d="m7-50 45-26 52 8 28 26-19 71H20L-2-5z" fill="#1b2632" stroke="#d4be8b" stroke-width="8"/>
+    <rect x="21" y="-37" width="77" height="16" fill="#8c784f"/><rect x="28" y="-6" width="56" height="16" fill="#bf9e5d"/>
+    <rect x="41" y="-91" width="49" height="46" rx="7" fill="#9b5530"/><rect x="78" y="-87" width="33" height="35" fill="#dcb059"/>
+    <rect x="93" y="-81" width="8" height="8" fill="#f5f2dd"/><rect x="97" y="-79" width="4" height="4" fill="#11131b"/>
+    <path d="M50-91 42-116M65-93 70-120" stroke="#dbc091" stroke-width="4"/>
+    <rect x="16" y="-4" width="84" height="40" fill="#67452d"/><rect x="24" y="2" width="68" height="12" fill="#b0824e"/>
+    <rect x="32" y="36" width="10" height="28" fill="#d8d7cc"/><rect x="76" y="36" width="10" height="28" fill="#d8d7cc"/>
+    <rect x="-27" y="2" width="39" height="16" fill="#ffe478"/><rect x="-49" y="7" width="25" height="8" fill="#ff834d"/>
+  </g>
+  <rect x="54" y="52" width="532" height="42" fill="#0c1020" opacity=".82"/>
+  <text x="76" y="81" fill="#67efb4" font-family="monospace" font-size="19" font-weight="700" letter-spacing="4">AI GAME JAM · 30 / 45 / 60 MIN CAMPAIGN</text>
+  <text x="58" y="206" fill="#f5f0df" font-family="monospace" font-size="68" font-weight="900" letter-spacing="-5">ROACH</text>
+  <text x="58" y="286" fill="#ffd447" font-family="monospace" font-size="76" font-weight="900" letter-spacing="-5">REVIEW</text>
+  <text x="64" y="331" fill="#fff0ca" font-family="monospace" font-size="22" font-weight="700">SKY COURT</text>
+  <text x="64" y="374" fill="#f4eee1" font-family="monospace" font-size="18">FIVE-STAR THE SKY. DODGE THE PUBLISHER.</text>
+  <rect x="56" y="554" width="1088" height="44" fill="#0c1019" opacity=".86"/>
+  <text x="76" y="583" fill="#ffd447" font-family="monospace" font-size="17" font-weight="700">CREATED BY LEWISBEVO12</text>
+  <text x="1123" y="583" fill="#f5f0df" font-family="monospace" font-size="15" text-anchor="end">OFFLINE · ORIGINAL ART &amp; MUSIC · NO ACCOUNT LINK</text>
+  <rect width="1200" height="630" fill="url(#scan)"/>
+</svg>

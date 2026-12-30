@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10111a">
+<meta name="author" content="lewisbevo12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Roach Review: Sky Court">
+<meta property="og:description" content="A chaotic 30–60 minute pixel flight campaign. Created by lewisbevo12.">
+<meta property="og:image" content="https://lewisbevo17.github.io/roach-review-sky-court/thumbnail.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Roach Review: Sky Court">
+<meta name="twitter:image" content="https://lewisbevo17.github.io/roach-review-sky-court/thumbnail.png">
+<title>Roach Review: Sky Court</title>
+<style>
+  :root{--ink:#f5f0df;--muted:#b8b3a6;--gold:#ffd447;--gold2:#ffa82b;--red:#ff625c;--panel:#1b1d29;--line:#35384a;--purple:#7068ff;--mint:#67efb4}
+  *{box-sizing:border-box}html{background:#10111a;color:var(--ink);font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#393056 0,#1a1a2b 40%,#10111a 78%);padding:22px 18px 42px}
+  button,select{font:inherit}button{color:#13131a;border:0;background:var(--gold);font-weight:900;cursor:pointer;padding:12px 16px;box-shadow:0 4px 0 #a96817;transition:transform .08s,filter .12s}button:hover{filter:brightness(1.08);transform:translateY(-1px)}button:active{transform:translateY(3px);box-shadow:0 1px 0 #a96817}button.secondary{color:var(--ink);background:#292b3b;box-shadow:0 4px 0 #171824;border:1px solid #484b61}button.ghost{background:transparent;color:var(--ink);box-shadow:none;border:1px solid #46495c}button:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .wrap{max-width:1200px;margin:0 auto}.topbar{height:54px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #353447;margin-bottom:18px}.brand{display:flex;gap:10px;align-items:center;font-weight:1000;letter-spacing:.04em}.brand-mark{color:#17131a;background:var(--gold);padding:5px 7px;box-shadow:3px 3px 0 #cc8322}.jam-tag{font-size:11px;color:#b9b5cb;text-align:right}.jam-tag b{color:var(--gold)}
+  .cabinet{background:linear-gradient(145deg,#222332,#181a25 70%);border:1px solid #414257;box-shadow:0 16px 60px #0007,0 4px 0 #0c0d13;padding:16px}.landing{display:grid;grid-template-columns:1fr .92fr;gap:18px}.intro{padding:22px 16px 15px 12px;position:relative;overflow:hidden}.eyebrow{font-size:12px;font-weight:900;letter-spacing:.14em;color:var(--mint);text-transform:uppercase}.title{font-size:clamp(34px,5.5vw,66px);line-height:.92;letter-spacing:-.075em;margin:12px 0 14px;text-transform:uppercase;text-shadow:4px 4px 0 #000}.title span{display:block;color:var(--gold);text-shadow:4px 4px 0 #974c1a}.lede{max-width:560px;color:#d4d1c6;line-height:1.6;font-size:14px}.hookline{margin:15px 0 20px;padding:10px 12px;border-left:4px solid var(--gold);background:#10111a88;color:#fff2bd;font-size:13px;line-height:1.5}.button-row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.jam-card{display:flex;gap:12px;flex-wrap:wrap;background:#11121b;border:1px solid #38394a;padding:11px 13px;margin-top:16px;font-size:11px;line-height:1.6;color:#cbc8c1}.jam-card strong{color:var(--gold)}.jam-card .dot{color:#76778a;padding:0 2px}
+  .poster{min-height:390px;display:flex;flex-direction:column;justify-content:space-between;background:#111622;border:1px solid #45485e;position:relative;overflow:hidden;padding:13px}.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}.poster-top,.poster-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;gap:10px}.pill{font-size:10px;padding:5px 7px;background:#090b11cf;border:1px solid #62627a;color:#fff}.poster-copy{position:relative;z-index:1;margin-top:auto;background:linear-gradient(0deg,#0e1019f5,#11131aab 75%,transparent);padding:42px 12px 8px}.poster-copy strong{font-size:16px;color:var(--gold)}.poster-copy p{font-size:11px;line-height:1.5;margin:6px 0 0;color:#e2dfd6}
+  .section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:20px 2px 9px}.section-head h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:0}.section-head span{font-size:10px;color:#9e9ead}.award-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.award{font-size:10px;line-height:1.35;padding:8px 9px;border:1px solid #3b3d50;background:#171923;color:#dedbd3;min-height:42px}.award b{color:var(--gold);font-size:11px}.award .small{display:block;color:#a4a2af;font-size:9px;margin-top:2px}
+  .playbox{display:none;position:relative;background:#08090e;border:2px solid #55576d;overflow:hidden;min-height:520px}.playbox.active{display:block}.playbox canvas{display:block;width:100%;height:auto;max-height:calc(100vh - 160px);aspect-ratio:8/5;object-fit:contain;image-rendering:pixelated;background:#08090e}.hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:9px}.hudrow{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.hudbox{background:#0c0d14df;border:1px solid #52566b;padding:6px 8px;min-width:100px;text-shadow:1px 1px #000}.hudbox strong{color:var(--gold)}.hudlabel{display:block;font-size:9px;color:#a9a9b6;margin-bottom:3px}.hudvalue{font-size:12px;font-weight:900}.hudcenter{text-align:center}.meter{height:5px;background:#313341;margin-top:4px;width:142px}.meter i{display:block;height:100%;background:var(--mint);width:0}.eventbar{position:absolute;top:59px;left:50%;transform:translateX(-50%);background:#130f1be8;border:1px solid var(--gold);color:#ffe891;padding:6px 9px;text-align:center;font-size:10px;max-width:75%;opacity:0;transition:opacity .15s}.eventbar.show{opacity:1}.actionbar{display:flex;justify-content:space-between;align-items:end;pointer-events:none}.actionbar button{pointer-events:auto;padding:7px 10px;font-size:10px}.chatbox{position:absolute;right:10px;bottom:48px;width:min(240px,42%);background:#0c0d14d9;border:1px solid #596078;padding:8px;font-size:9px;line-height:1.45;pointer-events:none}.chatbox b{color:#9de7ff}.chatbox .chatline{color:#ddd;margin-top:4px}.touchpad{position:absolute;left:8px;bottom:44px;display:none;grid-template-columns:repeat(3,32px);grid-template-rows:repeat(2,30px);gap:2px;pointer-events:auto}.touchpad button{padding:0;font-size:12px;background:#26283bcc;color:#fff;box-shadow:none;border:1px solid #696a76;touch-action:none}.touchpad button[data-key="ArrowUp"]{grid-column:2}.touchpad button[data-key="ArrowLeft"]{grid-column:1;grid-row:2}.touchpad button[data-key="ArrowDown"]{grid-column:2;grid-row:2}.touchpad button[data-key="ArrowRight"]{grid-column:3;grid-row:2}.touch-extra{position:absolute;right:8px;bottom:44px;display:none;gap:4px;pointer-events:auto}.touch-extra button{padding:9px;font-size:9px;touch-action:none}
+  .game-over{display:none;position:absolute;inset:0;background:#090a11dc;z-index:5;align-items:center;justify-content:center;text-align:center;padding:20px}.game-over.show{display:flex}.result-card{max-width:500px;border:2px solid var(--gold);background:#191b27;padding:22px;box-shadow:8px 8px 0 #0009}.result-card h2{color:var(--gold);font-size:26px;margin:0 0 10px}.result-card p{color:#d2d0c8;line-height:1.5;font-size:12px}.result-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:15px}
+  .below{margin-top:13px;display:grid;grid-template-columns:1.05fr .95fr;gap:12px}.info-card{background:#171923;border:1px solid #35384a;padding:13px}.info-card h3{font-size:11px;letter-spacing:.12em;margin:0 0 8px;color:var(--gold);text-transform:uppercase}.info-card p{font-size:10px;line-height:1.6;color:#c5c4c3;margin:0}.controls{display:grid;grid-template-columns:1fr 1fr;gap:6px}.keycap{display:inline-block;min-width:19px;text-align:center;border:1px solid #77798b;background:#292b38;padding:2px 4px;color:#fff;font-size:9px;box-shadow:0 2px 0 #090a0e}.controls div{font-size:9px;color:#c5c4c3;line-height:1.65}
+  .modal{display:none;position:fixed;inset:0;z-index:10;background:#05060bd9;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.modal-card{width:min(680px,100%);max-height:92vh;overflow:auto;background:#1b1d29;border:2px solid #666982;box-shadow:10px 10px 0 #0009;padding:18px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.modal-head h2{font-size:18px;margin:0;color:var(--gold)}.xbtn{padding:5px 9px;font-size:16px}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{border:1px solid #414355;padding:10px;background:#14151e}.field label{display:block;font-size:10px;color:#c2c1c5;margin-bottom:6px}.field select{width:100%;padding:8px;background:#292b39;border:1px solid #55586b;color:#fff}.check-row{display:flex;gap:8px;align-items:center;font-size:10px;color:#dedde1;padding:5px 0}.check-row input{accent-color:#ffd447}.modal-foot{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap;margin-top:13px}.fineprint{font-size:9px;color:#aaa9b4;line-height:1.5}.credits-copy{font-size:11px;line-height:1.7;color:#dedce0}.credits-copy strong{color:var(--gold)}.credits-copy ul{padding-left:18px}.trailer-video{width:100%;aspect-ratio:16/9;background:#090a11;border:1px solid #44475d;display:block}
+  .toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#11131c;border:1px solid var(--mint);padding:8px 12px;font-size:10px;z-index:20;display:none}.toast.show{display:block}
+  @media(max-width:800px){body{padding:10px}.landing{grid-template-columns:1fr}.poster{min-height:280px}.award-grid{grid-template-columns:repeat(2,1fr)}.playbox{min-height:0}.playbox canvas{min-height:310px}.below{grid-template-columns:1fr}.hud{padding:5px}.hudbox{min-width:0;padding:4px 5px}.hudvalue{font-size:10px}.hudlabel{font-size:8px}.meter{width:100px}.chatbox{bottom:43px;width:40%;font-size:8px}.touchpad,.touch-extra{display:grid}.touch-extra{display:flex}.touchpad{bottom:46px}.eventbar{top:64px;font-size:9px}}
+  @media(max-width:460px){.title{font-size:42px}.intro{padding:14px 5px}.award-grid{grid-template-columns:1fr 1fr}.jam-card{font-size:9px}.settings-grid{grid-template-columns:1fr}.hudrow{gap:4px}.hudbox:nth-child(2){display:none}.chatbox{display:none}.actionbar button{font-size:9px;padding:6px}.playbox canvas{min-height:260px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">RR</span><span>ROACH REVIEW: SKY COURT</span></div>
+    <div class="jam-tag"><b>AI GAME JAM</b> · 28 DAYS TO SHIP<br>JAN 1 — FEB 1, 2027<br>CREATED BY LEWISBEVO12</div>
+  </header>
+
+  <section class="cabinet" id="cabinet">
+    <div class="landing" id="landing">
+      <div class="intro">
+        <div class="eyebrow">A flight game with a court date</div>
+        <h1 class="title">ROACH<br><span>REVIEW</span></h1>
+        <p class="lede">You are a tiny roach in a jet-powered office chair. Collect five-star reviews, dodge the publisher's legal department, and prove this game can actually ship.</p>
+        <div class="hookline">A 30–60 minute stream campaign. Six acts, escalating boss hearings, manual chat votes, between-act upgrades, achievements, and local high scores.</div>
+        <div class="button-row">
+          <button id="startBtn">START THE 30 MIN CAMPAIGN ▶</button>
+          <button class="secondary" id="trailerBtn">WATCH TRAILER ▷</button>
+          <button class="secondary" id="settingsBtn">SETTINGS ⚙</button>
+          <button class="ghost" id="creditsBtn">AI / CREDITS</button>
+        </div>
+        <div class="jam-card">
+          <span><strong>JAM WINDOW</strong> Jan 1 — Feb 1, 2027</span><span class="dot">•</span>
+          <span><strong>SCREENSHOT PRIZES</strong> $100,000 + 5,000 gifted subs</span><span class="dot">•</span>
+          <span>Roach Review note: Dec 30; announcement planned for Jan 1</span><span class="dot">•</span>
+          <span>Screenshot status: entries and voting not open yet</span>
+        </div>
+        <div class="section-head"><h2>All the jam categories, turned into game features</h2><span>THE COURT WILL HEAR THEM ALL</span></div>
+        <div class="award-grid">
+          <div class="award"><b>★ Best nostalgia bait</b><span class="small">Memory tokens from the old save file</span></div>
+          <div class="award"><b>✈ Best flying game</b><span class="small">Free flight, boost, review bombs</span></div>
+          <div class="award"><b>☻ Best friendslop game</b><span class="small">Optional local 2-player co-op</span></div>
+          <div class="award"><b>◉ Best streaming game</b><span class="small">Chat chaos, polls, verdict cards</span></div>
+          <div class="award"><b>▣ Best 1990 / 2000 / 2010 style graphics</b><span class="small">Three retro visual eras</span></div>
+          <div class="award"><b>✦ Best art direction</b><span class="small">Original pixel courtrooms</span></div>
+          <div class="award"><b>⚖ Publisher shutdown award</b><span class="small">Most likely to be shut down by an existing publisher</span></div>
+          <div class="award"><b>⌛ Never-finished game award</b><span class="small">Game most likely to never be finished</span></div>
+          <div class="award"><b>☠ Most unhinged game</b><span class="small">Chat can make gravity weird</span></div>
+        </div>
+      </div>
+      <div class="poster">
+        <img id="coverArt" src="thumbnail.svg" alt="Pixel art cover: a roach pilot flies above a sunset city. Created by lewisbevo12.">
+        <div class="poster-top"><span class="pill">COURT FILE 0001</span><span class="pill">NO PUBLISHER APPROVAL</span></div>
+        <div class="poster-bottom"><div class="poster-copy"><strong>THE ROACH IS AIRBORNE.</strong><p>Local co-op for a friend. Manual chat votes for the room. A real ending, eventually. Stream mode never connects to an account.</p></div></div>
+      </div>
+    </div>
+
+    <div class="playbox" id="playbox">
+      <canvas id="game" width="480" height="300" aria-label="Roach Review gameplay"></canvas>
+      <div class="hud" id="hud">
+        <div class="hudrow">
+          <div class="hudbox"><span class="hudlabel">CAMPAIGN / ACT</span><span class="hudvalue" id="hudAct">01 / 06</span><div class="meter"><i id="actMeter"></i></div></div>
+          <div class="hudbox hudcenter"><span class="hudlabel">TIME LEFT</span><span class="hudvalue" id="hudTime">30:00</span></div>
+          <div class="hudbox"><span class="hudlabel">REVIEW SCORE · ACT QUOTA <b id="quotaCount">0/12</b></span><span class="hudvalue" id="hudScore">000000</span></div>
+          <div class="hudbox"><span class="hudlabel">LIVES</span><span class="hudvalue" id="hudLives">♥ ♥ ♥</span></div>
+        </div>
+        <div class="eventbar" id="eventbar"></div>
+        <div class="actionbar"><button class="secondary" id="pauseBtn">PAUSE / ESC</button><button class="secondary" id="pollBtn">CHAT POLL [C]</button><button class="secondary" id="fullBtn">FULLSCREEN</button></div>
+      </div>
+      <div class="chatbox" id="chatbox"><b>STREAM CHAOS · OFFLINE CHAT PROMPT</b><div class="chatline" id="chatline">chat: surely legal won't notice this one</div></div>
+      <div class="touchpad" aria-label="Touch movement controls">
+        <button data-key="ArrowUp">▲</button><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button>
+      </div>
+      <div class="touch-extra"><button data-key="Space">BOOST</button><button data-key="KeyX">REVIEW BOMB</button></div>
+      <div class="game-over" id="gameOver"><div class="result-card"><h2 id="resultTitle">PAUSED</h2><p id="resultText"></p><div class="result-actions" id="resumeActions"><button id="resumeBtn">RESUME</button><button class="secondary" id="homeBtn">BACK TO DESK</button></div><div class="result-actions" id="upgradeActions" style="display:none"><button data-upgrade-pick="0">1 · UPGRADE</button><button data-upgrade-pick="1">2 · UPGRADE</button><button data-upgrade-pick="2">3 · UPGRADE</button></div></div></div>
+    </div>
+  </section>
+
+  <section class="below" id="below">
+    <div class="info-card"><h3>Controls / easy to learn, hard to look cool</h3><div class="controls">
+      <div><span class="keycap">WASD</span> or <span class="keycap">↑ ↓ ← →</span> fly<br><span class="keycap">SPACE</span> boost (cooldown)</div>
+      <div><span class="keycap">X</span> throw review bomb<br><span class="keycap">C</span> poll · <span class="keycap">1</span>/<span class="keycap">2</span> settle chat vote</div>
+      <div>Player 2: <span class="keycap">I J K L</span> fly<br><span class="keycap">U</span> boost · <span class="keycap">O</span> bomb</div>
+      <div><span class="keycap">ESC</span> pause / resume<br>Touch buttons appear on small screens</div>
+    </div></div>
+    <div class="info-card"><h3>Stream build notes / link safety</h3><p>Three run lengths (30 / 45 / 60 min), six rotating act themes, upgrade drafts, earned badges, a local best-score board, chapter checkpoints, and a boss hearing every act. Stream Chaos gives chat manual vote prompts; the streamer reads chat and picks the winner. This is a standalone local file: no remote scripts, ads, analytics, account prompts, Twitch login, or chat connection. Checkpoints and high scores stay in this browser.</p></div>
+  </section>
+</main>
+
+<div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal-card"><div class="modal-head"><h2 id="settingsTitle">RUN SETTINGS & CONTROLS</h2><button class="secondary xbtn" data-close="settingsModal" aria-label="Close settings">×</button></div>
+    <div class="settings-grid">
+      <div class="field"><label for="modeSelect">GAME MODE</label><select id="modeSelect"><option value="chaos">Stream Chaos (manual chat polls)</option><option value="solo">Solo Flight</option><option value="coop">Friendslop (local 2-player)</option></select></div>
+      <div class="field"><label for="lengthSelect">CAMPAIGN LENGTH</label><select id="lengthSelect"><option value="30">30 minutes · 6 acts</option><option value="45">45 minutes · 9 acts</option><option value="60">60 minutes · 12 acts</option></select></div>
+      <div class="field"><label for="styleSelect">GRAPHICS ERA</label><select id="styleSelect"><option value="auto">Auto: rotate 1990s / 2000s / 2010s</option><option value="90">1990s CRT arcade</option><option value="00">2000s console glow</option><option value="10">2010s clean pixel</option></select></div>
+      <div class="field"><label for="diffSelect">CHAOS LEVEL</label><select id="diffSelect"><option value="0.8">Chill · more room to learn</option><option value="1">Normal · the intended ride</option><option value="1.25">Unhinged · legal has read the chat</option></select></div>
+      <div class="field"><label>ACCESSIBILITY / STREAM VIEW</label><label class="check-row"><input id="shakeCheck" type="checkbox"> Screen shake</label><label class="check-row"><input id="motionCheck" type="checkbox" checked> Reduce motion (default)</label><label class="check-row"><input id="musicCheck" type="checkbox" checked> Calm original ambient music</label><label class="check-row"><input id="sfxCheck" type="checkbox" checked> Retro sound effects</label><label class="check-row"><input id="overlayCheck" type="checkbox" checked> Stream-safe HUD (clean, no personal data)</label></div>
+      <div class="field"><label>CONTROLS</label><div class="fineprint">P1: WASD / arrows, Space boost, X review bomb.<br>P2: IJKL, U boost, O review bomb.<br>C starts a vote; press 1 or 2 after reading chat. Esc pauses. Keyboard and touch controls are supported.</div></div>
+    </div>
+    <div class="modal-foot"><span class="fineprint">Checkpoint data stays in this browser. Starting a new run replaces the current checkpoint.</span><button id="saveSettingsBtn">SAVE SETTINGS</button></div>
+  </div>
+</div>
+<div class="modal" id="creditsModal" role="dialog" aria-modal="true" aria-labelledby="creditsTitle">
+  <div class="modal-card"><div class="modal-head"><h2 id="creditsTitle">AI WORKFLOW / JAM DISCLOSURE</h2><button class="secondary xbtn" data-close="creditsModal" aria-label="Close credits">×</button></div>
+    <div class="credits-copy"><p><strong>Created by lewisbevo12.</strong> This creator credit is included in the game, page metadata, and project README.</p><p><strong>AI workflow:</strong> ChatGPT/Codex helped create the concept, game code, interface copy, and original pixel-art drawing instructions. The cover thumbnail is original SVG artwork; other game illustrations are drawn at runtime with the browser Canvas API. No third-party art, fonts, music, or sound recordings are used.</p><p><strong>Resources:</strong> HTML, CSS, JavaScript, SVG, Canvas 2D, and the browser's Web Audio API. The music is a quiet, original procedural synth loop; effects are short synthesized tones. Both can be switched off in Settings. There are no remote scripts, ads, analytics, login prompts, network calls, or Twitch integration.</p><p><strong>Privacy and attribution:</strong> The game stores the latest act checkpoint and local high scores in this browser's local storage. It does not collect or send data. This is an independent jam prototype with no streamer, publisher, or platform affiliation or endorsement.</p><p><strong>Jam details copied from the supplied screenshots:</strong> AI Game Jam, Jan 1–Feb 1 2027; the screenshot shows $100,000 and 5,000 gifted subs. The screenshot note says Roach Review is Dec 30 and a large announcement is planned for Jan 1. These are displayed as supplied context, not as a live event feed.</p></div>
+  </div>
+</div>
+<div class="modal" id="trailerModal" role="dialog" aria-modal="true" aria-labelledby="trailerTitle">
+  <div class="modal-card"><div class="modal-head"><h2 id="trailerTitle">ROACH REVIEW: SKY COURT · TRAILER</h2><button class="secondary xbtn" data-close="trailerModal" aria-label="Close trailer">×</button></div><iframe class="trailer-video" id="trailerFrame" title="Roach Review: Sky Court trailer" src="about:blank" loading="lazy"></iframe><p class="fineprint">Original trailer · Created by lewisbevo12 · no third-party music or footage</p></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const canvas=$('#game'),ctx=canvas.getContext('2d',{alpha:false});
+  const config={mode:'chaos',duration:30,style:'auto',difficulty:1,shake:false,reduced:true,sfx:true,music:true,overlay:true};
+  const ACTS=[
+    {name:'Memory Lane',tag:'NOSTALGIA BAIT',goal:'Recover the save file fragments.'},
+    {name:'Jetpack Union',tag:'THE FLYING GAME',goal:'Thread the sky gates and stay airborne.'},
+    {name:'Friendship Court',tag:'FRIENDSLOP',goal:'Co-op is optional. Blaming your friend is not.'},
+    {name:'Live Chat Annex',tag:'STREAMING GAME',goal:'Chat has been given a vote. This was a mistake.'},
+    {name:'Graphics Witness',tag:'1990s / 2000s / 2010s',goal:'Three eras enter. One art direction leaves.'},
+    {name:'Publisher Hearing',tag:'UNHINGED FINAL REVIEW',goal:'The publisher is here. Bring receipts.'}
+  ];
+  const ERA=[{name:'1990s',sky:'#171d3c',far:'#41406b',near:'#262642',sun:'#f6c85b',accent:'#ff6f7e'},{name:'2000s',sky:'#12344c',far:'#347d9b',near:'#20506b',sun:'#e9f4fa',accent:'#64f0ef'},{name:'2010s',sky:'#365577',far:'#9b8db5',near:'#4d596f',sun:'#ffe7a0',accent:'#f6ab4f'}];
+  const S={screen:'home',elapsed:0,score:0,stars:0,actStars:0,combo:0,comboTimer:0,stage:0,actLen:300,players:[],hazards:[],collectibles:[],shots:[],particles:[],boss:null,bossStage:-1,bossHits:0,bossesDefeated:0,pollsResolved:0,cleanActs:0,upgrades:{wings:0,armor:0,bomb:0,magnet:0,score:0,bonus:0},upgradeOptions:[],spawn:0,starSpawn:0,chatAt:32,event:null,eventLeft:0,pendingPoll:null,pollCountdown:0,toastLeft:0,checkpoint:null,runDuration:1800,grade:'',lastFrame:0,shakeLeft:0,deathPenalty:0};
+  const UPGRADE_POOL=[{id:'wings',name:'ROACH WINGS',desc:'Fly 12% faster.'},{id:'armor',name:'COUCH ARMOR',desc:'Give every pilot +1 life.'},{id:'bomb',name:'REVIEW BOMB PLUS',desc:'Bombs deal +1 boss damage.'},{id:'magnet',name:'COMMENT MAGNET',desc:'Collect reviews from farther away.'},{id:'score',name:'FIVE-STAR STREAK',desc:'Earn 15% more review points.'},{id:'bonus',name:'GIFTED SUBS',desc:'Bank 1,200 review points.'}];
+  const keys=new Set(); let audioCtx=null, musicGain=null, lastToastTimer=0, musicTimer=null, musicBar=0;
+  const rand=(a,b)=>a+Math.random()*(b-a), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(lastToastTimer);lastToastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
+  function ensureAudio(){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(!musicGain){musicGain=audioCtx.createGain();musicGain.gain.value=1;musicGain.connect(audioCtx.destination)}if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}catch(e){return null}}
+  function setAudio(){if(!config.sfx)return;const ac=ensureAudio();if(!ac)return;try{const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=540;g.gain.value=.028;o.connect(g);g.connect(ac.destination);o.start();o.frequency.exponentialRampToValueAtTime(190,ac.currentTime+.09);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.13);o.stop(ac.currentTime+.14)}catch(e){}}
+  function gentleTone(freq,at,duration,level,type='sine'){
+    const ac=ensureAudio();if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),filter=ac.createBiquadFilter();o.type=type;o.frequency.setValueAtTime(freq,at);filter.type='lowpass';filter.frequency.value=1500;g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(level,at+Math.min(.9,duration*.25));g.gain.setValueAtTime(level,at+duration*.55);g.gain.exponentialRampToValueAtTime(.0001,at+duration);o.connect(filter);filter.connect(g);g.connect(musicGain);o.start(at);o.stop(at+duration+.02);
+  }
+  function playMusicBar(){if(!config.music)return;const ac=ensureAudio();if(!ac)return;const roots=[0,5,3,7],root=110*Math.pow(2,roots[musicBar%roots.length]/12),chord=[0,3,7,10];chord.forEach((n,i)=>gentleTone(root*Math.pow(2,n/12),ac.currentTime,5.8,.008,i===0?'triangle':'sine'));const melody=[7,10,12,10,5,7,10,14,12,10,7,5,3,5,7,10];for(let i=0;i<3;i++){const step=melody[(musicBar*3+i)%melody.length],freq=220*Math.pow(2,step/12);gentleTone(freq,ac.currentTime+0.65+i*1.65,1.45,.012,'sine')}musicBar++;
+  }
+  function startMusic(){if(!config.music||musicTimer)return;const ac=ensureAudio();if(!ac)return;musicGain.gain.cancelScheduledValues(ac.currentTime);musicGain.gain.setValueAtTime(1,ac.currentTime);musicBar=0;playMusicBar();musicTimer=setInterval(playMusicBar,6000)}
+  function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}if(audioCtx&&musicGain){musicGain.gain.cancelScheduledValues(audioCtx.currentTime);musicGain.gain.setValueAtTime(Math.max(.0001,musicGain.gain.value),audioCtx.currentTime);musicGain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.35)}}
+  function applyMusic(){if(config.music)startMusic();else stopMusic()}
+  function readSettings(){
+    config.mode=$('#modeSelect').value;config.duration=Number($('#lengthSelect').value);config.style=$('#styleSelect').value;config.difficulty=Number($('#diffSelect').value);config.shake=$('#shakeCheck').checked;config.reduced=$('#motionCheck').checked;config.sfx=$('#sfxCheck').checked;config.music=$('#musicCheck').checked;config.overlay=$('#overlayCheck').checked;
+  }
+  function writeSettings(){ $('#modeSelect').value=config.mode;$('#lengthSelect').value=String(config.duration);$('#styleSelect').value=config.style;$('#diffSelect').value=String(config.difficulty);$('#shakeCheck').checked=config.shake;$('#motionCheck').checked=config.reduced;$('#sfxCheck').checked=config.sfx;$('#musicCheck').checked=config.music;$('#overlayCheck').checked=config.overlay; }
+  function openModal(id){$('#'+id).classList.add('open')};function closeModal(id){$('#'+id).classList.remove('open')};
+  $$('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
+  $('#settingsBtn').onclick=()=>{writeSettings();openModal('settingsModal')};$('#creditsBtn').onclick=()=>openModal('creditsModal');$('#trailerBtn').onclick=()=>{$('#trailerFrame').src='trailer.html';openModal('trailerModal')};
+  $('#saveSettingsBtn').onclick=()=>{readSettings();applyMusic();closeModal('settingsModal');$('#startBtn').textContent='START THE '+config.duration+' MIN CAMPAIGN ▶';toast('Settings saved. Court is in session when you are.')};
+  $('#settingsModal').addEventListener('click',e=>{if(e.target.id==='settingsModal')closeModal('settingsModal')});$('#creditsModal').addEventListener('click',e=>{if(e.target.id==='creditsModal')closeModal('creditsModal')});$('#trailerModal').addEventListener('click',e=>{if(e.target.id==='trailerModal'){closeModal('trailerModal');$('#trailerFrame').src='about:blank'}});$$('[data-close="trailerModal"]').forEach(b=>b.addEventListener('click',()=>$('#trailerFrame').src='about:blank'));
+  $('#lengthSelect').addEventListener('change',e=>{$('#startBtn').textContent='START THE '+e.target.value+' MIN CAMPAIGN ▶'});
+
+  function newPlayer(id){return{id,x:id===1?100:132,y:id===1?145:185,vx:0,vy:0,lives:4+Math.min(2,S.upgrades.armor||0),inv:0,boost:0,bomb:0,score:0,active:true}}
+  function freshRun(fromCheckpoint=false){
+    S.actStars=0;S.combo=0;S.comboTimer=0;
+    if(!fromCheckpoint){S.elapsed=0;S.score=0;S.stars=0;S.bossesDefeated=0;S.pollsResolved=0;S.cleanActs=0;S.upgrades={wings:0,armor:0,bomb:0,magnet:0,score:0,bonus:0};S.stage=0;S.runDuration=config.duration*60;S.actLen=S.runDuration/(config.duration===30?6:config.duration===45?9:12);S.checkpoint={elapsed:0,score:0,stage:0,upgrades:S.upgrades};}
+    S.players=[newPlayer(1)];if(config.mode==='coop')S.players.push(newPlayer(2));
+    S.hazards=[];S.collectibles=[];S.shots=[];S.particles=[];S.boss=null;S.bossStage=-1;S.bossHits=0;S.spawn=.5;S.starSpawn=.8;S.chatAt=S.elapsed+rand(26,43);S.event=null;S.eventLeft=0;S.pendingPoll=null;S.pollCountdown=0;S.screen='playing';S.lastFrame=performance.now();S.shakeLeft=0;
+    $('#landing').style.display='none';$('#below').style.display='none';$('#playbox').classList.add('active');$('#gameOver').classList.remove('show');setAudio();applyMusic();
+    showAct(true);requestAnimationFrame(loop);
+  }
+  function saveCheckpoint(){const cp={duration:config.duration,mode:config.mode,style:config.style,difficulty:config.difficulty,elapsed:S.elapsed,score:S.score,stars:S.stars,stage:S.stage,upgrades:S.upgrades,bossesDefeated:S.bossesDefeated,pollsResolved:S.pollsResolved,cleanActs:S.cleanActs};try{localStorage.setItem('roachSkyCourtCheckpoint',JSON.stringify(cp));S.checkpoint=cp}catch(e){}}
+  function loadCheckpoint(){try{const cp=JSON.parse(localStorage.getItem('roachSkyCourtCheckpoint'));return cp&&cp.elapsed>0?cp:null}catch(e){return null}}
+  function continueRun(){const cp=loadCheckpoint();if(!cp)return;config.duration=cp.duration;config.mode=cp.mode;config.style=cp.style;config.difficulty=cp.difficulty;writeSettings();S.elapsed=cp.elapsed;S.score=cp.score;S.stars=cp.stars||0;S.stage=cp.stage;S.upgrades=cp.upgrades||{wings:0,armor:0,bomb:0,magnet:0,score:0,bonus:0};S.bossesDefeated=cp.bossesDefeated||0;S.pollsResolved=cp.pollsResolved||0;S.cleanActs=cp.cleanActs||0;S.runDuration=cp.duration*60;S.actLen=S.runDuration/(cp.duration===30?6:cp.duration===45?9:12);S.checkpoint=cp;freshRun(true)}
+  $('#startBtn').onclick=()=>{readSettings();freshRun(false)};
+  const saved=loadCheckpoint();if(saved){const c=document.createElement('button');c.className='secondary';c.textContent='CONTINUE FROM ACT '+String(saved.stage+1).padStart(2,'0')+' CHECKPOINT';c.onclick=continueRun;$('#startBtn').after(c)}
+
+  function actIndex(){return Math.min(Math.floor(S.elapsed/S.actLen),Math.round(S.runDuration/S.actLen)-1)}
+  function currentAct(){return ACTS[actIndex()%ACTS.length]}
+  function actNumber(){return actIndex()+1}
+  function eraIndex(){if(config.style==='90')return 0;if(config.style==='00')return 1;if(config.style==='10')return 2;return actIndex()%3}
+  function actElapsed(){return S.elapsed%S.actLen}
+  function showAct(initial=false){const a=currentAct();S.toastLeft=initial?5:7;$('#eventbar').textContent=`ACT ${String(actNumber()).padStart(2,'0')} · ${a.name.toUpperCase()} — ${a.tag}`;$('#eventbar').classList.add('show');$('#chatline').textContent='chat: '+a.goal.toLowerCase();}
+  function triggerPoll(){if(S.pendingPoll)return;const polls=[{question:'THE FLIGHT POLL',one:{label:'TURBO',effect:'turbo'},two:{label:'FLOATY',effect:'float'}},{question:'THE REVIEW POLL',one:{label:'DOUBLE REVIEWS',effect:'double'},two:{label:'LEGAL RUSH',effect:'law'}},{question:'THE CHAOS POLL',one:{label:'NORMAL CONTROLS',effect:'clear'},two:{label:'FLIP CONTROLS',effect:'flip'}}];S.pendingPoll=polls[Math.floor(Math.random()*polls.length)];S.pollCountdown=12;S.toastLeft=5;$('#eventbar').textContent=`${S.pendingPoll.question} · CHAT VOTES 1 ${S.pendingPoll.one.label} / 2 ${S.pendingPoll.two.label} · 12s`;$('#eventbar').classList.add('show');$('#chatline').textContent=`chat: vote 1 ${S.pendingPoll.one.label.toLowerCase()} or 2 ${S.pendingPoll.two.label.toLowerCase()}`;}
+  function resolvePoll(choice,automatic=false){if(!S.pendingPoll)return;const picked=choice===1?S.pendingPoll.one:S.pendingPoll.two;S.event=picked.effect==='clear'?null:picked.effect;S.eventLeft=picked.effect==='clear'?0:20;S.pollsResolved++;S.toastLeft=4;$('#eventbar').textContent=`CHAT PICKED ${picked.label} · ${S.eventLeft||'NORMAL'} SEC`;$('#eventbar').classList.add('show');$('#chatline').textContent=`chat verdict: ${picked.label.toLowerCase()}${automatic?' · auto-resolved':''}`;S.pendingPoll=null;S.pollCountdown=0;setAudio()}
+  $('#pollBtn').onclick=triggerPoll;
+  function pauseGame(){if(S.screen==='playing'){S.screen='paused';showOverlay('PAUSED','The court is in recess. Your last act checkpoint is saved in this browser.');}else if(S.screen==='paused'){S.screen='playing';$('#gameOver').classList.remove('show');S.lastFrame=performance.now();requestAnimationFrame(loop)}}
+  function showOverlay(title,copy){$('#resultTitle').textContent=title;$('#resultText').textContent=copy;$('#gameOver').classList.add('show')}
+  function retryCheckpoint(){const cp=S.checkpoint||{elapsed:0,score:0,stage:0};S.elapsed=cp.elapsed;S.score=cp.score;S.stars=cp.stars||0;S.stage=cp.stage;S.upgrades=cp.upgrades||{wings:0,armor:0,bomb:0,magnet:0,score:0,bonus:0};S.bossesDefeated=cp.bossesDefeated||0;S.pollsResolved=cp.pollsResolved||0;S.cleanActs=cp.cleanActs||0;S.runDuration=config.duration*60;S.actLen=S.runDuration/(config.duration===30?6:config.duration===45?9:12);freshRun(true)}
+  function resumeFromOverlay(){if(S.screen==='paused'){pauseGame();return}if(S.screen==='dead'){retryCheckpoint();return}if(S.screen==='result')freshRun(false)}
+  $('#pauseBtn').onclick=pauseGame;$('#resumeBtn').onclick=resumeFromOverlay;
+  function offerUpgrade(verdict,quota,bossCleared){const bag=[...UPGRADE_POOL];for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}S.upgradeOptions=bag.slice(0,3);S.screen='upgrade';$('#resultTitle').textContent=`ACT ${String(S.stage).padStart(2,'0')} VERDICT ${verdict}`;$('#resultText').textContent=`${quota?'Review quota cleared':'Review quota missed'} · ${bossCleared?'publisher defeated':'publisher escaped'}. Pick one permanent run upgrade before the next hearing.`;$$('[data-upgrade-pick]').forEach((b,i)=>{const u=S.upgradeOptions[i];b.textContent=`${i+1} · ${u.name} — ${u.desc}`});$('#resumeActions').style.display='none';$('#upgradeActions').style.display='flex';$('#gameOver').classList.add('show')}
+  function applyUpgrade(id){if(id==='wings')S.upgrades.wings=Math.min(4,S.upgrades.wings+1);if(id==='armor'){S.upgrades.armor=Math.min(2,S.upgrades.armor+1);S.players.forEach(p=>p.lives=Math.min(6,p.lives+1))}if(id==='bomb')S.upgrades.bomb=Math.min(4,S.upgrades.bomb+1);if(id==='magnet')S.upgrades.magnet=Math.min(4,S.upgrades.magnet+1);if(id==='score')S.upgrades.score=Math.min(4,S.upgrades.score+1);if(id==='bonus'){S.upgrades.bonus++;S.score+=1200}}
+  function chooseUpgrade(index){if(S.screen!=='upgrade')return;const u=S.upgradeOptions[index];if(!u)return;applyUpgrade(u.id);$('#upgradeActions').style.display='none';$('#resumeActions').style.display='flex';$('#resumeBtn').textContent='RESUME CAMPAIGN';$('#gameOver').classList.remove('show');S.screen='playing';saveCheckpoint();S.lastFrame=performance.now();draw();updateHud();requestAnimationFrame(loop)}
+  $$('[data-upgrade-pick]').forEach(b=>b.onclick=()=>chooseUpgrade(Number(b.dataset.upgradePick)));
+  $('#homeBtn').onclick=()=>{S.screen='home';$('#gameOver').classList.remove('show');$('#playbox').classList.remove('active');$('#landing').style.display='grid';$('#below').style.display='grid';};
+  $('#fullBtn').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
+  window.addEventListener('keydown',e=>{
+    const k=e.code;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(k))e.preventDefault();
+    if(k==='Escape'||k==='KeyP'){if(S.screen==='playing'||S.screen==='paused')pauseGame();return}
+    if(S.screen==='upgrade'&&k.startsWith('Digit')&&Number(k.slice(5))>=1&&Number(k.slice(5))<=3){chooseUpgrade(Number(k.slice(5))-1);return}
+    if(k==='KeyC'&&S.screen==='playing'){triggerPoll();return}
+    if((k==='Digit1'||k==='Numpad1')&&S.screen==='playing'){resolvePoll(1);return}
+    if((k==='Digit2'||k==='Numpad2')&&S.screen==='playing'){resolvePoll(2);return}
+    keys.add(k);
+  });window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>keys.clear());
+  $$('.touchpad button,.touch-extra button').forEach(b=>{const down=e=>{e.preventDefault();keys.add(b.dataset.key)};const up=e=>{e.preventDefault();keys.delete(b.dataset.key)};b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',up)});
+
+  function spawnHazard(){const type=Math.random()<.56?'stamp':Math.random()<.55?'briefcase':'bug';const legalRush=S.event==='law'?1.45:1;S.hazards.push({x:500,y:rand(50,260),vx:rand(130,200)*config.difficulty*legalRush,vy:rand(-22,22),type,r:type==='briefcase'?17:14,phase:rand(0,6.2)});}
+  function spawnReview(){S.collectibles.push({x:500,y:rand(42,265),r:8,phase:rand(0,6.2),value:S.event==='double'?2:1})}
+  function spawnBoss(){S.boss={x:430,y:150,hp:5+Math.floor(actIndex()/3),max:5+Math.floor(actIndex()/3),phase:rand(0,6),hitFlash:0};S.bossHits=0;S.bossStage=actIndex();S.toastLeft=5;$('#eventbar').textContent='PUBLISHER BOSS INCOMING · THROW REVIEW BOMBS [X]';$('#eventbar').classList.add('show');}
+  function shoot(p){if(p.bomb>0||!p.active)return;p.bomb=1.15;S.shots.push({x:p.x+12,y:p.y,vx:310,owner:p.id});setAudio()}
+  function updatePlayer(p,dt){if(!p.active)return;const one=p.id===1;const left=one?['KeyA','ArrowLeft']:['KeyJ'];const right=one?['KeyD','ArrowRight']:['KeyL'];const up=one?['KeyW','ArrowUp']:['KeyI'];const down=one?['KeyS','ArrowDown']:['KeyK'];const boost=one?['Space']:['KeyU'];const bomb=one?['KeyX','KeyZ']:['KeyO'];
+    let dx=(right.some(k=>keys.has(k))?1:0)-(left.some(k=>keys.has(k))?1:0),dy=(down.some(k=>keys.has(k))?1:0)-(up.some(k=>keys.has(k))?1:0);
+    if(bomb.some(k=>keys.has(k))){shoot(p);for(const k of bomb)keys.delete(k)}
+    const eventBoost=S.event==='turbo',boosting=boost.some(k=>keys.has(k))||eventBoost;if(!eventBoost&&boosting&&!p.boostLock&&p.boost<=0){p.boost=1.4;p.boostLock=true}if(!boost.some(k=>keys.has(k)))p.boostLock=false;
+    const mult=eventBoost?1.4:boosting&&p.boost>0?1.65:1;const invert=S.event==='flip'?-1:1;
+    const speed=145*(1+S.upgrades.wings*.12)*mult; p.x+=dx*speed*dt;p.y+=dy*speed*dt*invert;
+    if(S.event==='float')p.y+=Math.sin(S.elapsed*4+p.id)*38*dt;
+    p.x=clamp(p.x,25,455);p.y=clamp(p.y,35,278);p.boost=Math.max(0,p.boost-dt);p.bomb=Math.max(0,p.bomb-dt);p.inv=Math.max(0,p.inv-dt);
+  }
+  function hitPlayer(p){if(p.inv>0||!p.active)return;p.lives--;p.inv=2.2;S.shakeLeft=config.shake&&!config.reduced ? 0.35 : 0;S.score=Math.max(0,S.score-150);setAudio();if(p.lives<=0){p.lives=0;p.active=false;S.deathPenalty+=1;}}
+  function update(dt){
+    if(S.screen!=='playing')return;
+    const oldAct=actIndex();S.elapsed+=dt;const nowAct=actIndex();if(nowAct!==oldAct){const quota=S.actStars>=12;const bossCleared=S.bossStage===oldAct&&!S.boss;const actGrade=quota&&bossCleared?'S':quota||bossCleared?'A':'C';if(quota)S.score+=1200;if(bossCleared)S.score+=2200;if(quota&&bossCleared)S.cleanActs++;S.stage=nowAct;S.players.forEach(p=>{p.lives=Math.max(p.lives,3);p.active=true;p.inv=2});S.boss=null;S.hazards=[];S.collectibles=[];S.shots=[];S.actStars=0;S.combo=0;S.checkpoint={elapsed:S.elapsed,score:S.score,stage:nowAct};saveCheckpoint();S.toastLeft=6;$('#eventbar').textContent=`ACT VERDICT ${actGrade} · ${quota?'REVIEW QUOTA MET':'QUOTA MISSED'} · ${bossCleared?'BOSS BEATEN':'BOSS ESCAPED'}`;$('#eventbar').classList.add('show');showAct(false);setAudio();offerUpgrade(actGrade,quota,bossCleared);return}
+    if(S.elapsed>=S.runDuration){finishRun(true);return}
+    const actT=actElapsed(),remaining=S.actLen-actT;
+    if(remaining<=46&&S.bossStage!==actIndex())spawnBoss();
+    if(S.boss){S.boss.x=420+Math.sin(S.elapsed*1.05)*24;S.boss.y=150+Math.sin(S.elapsed*1.8+S.boss.phase)*62;S.boss.hitFlash=Math.max(0,S.boss.hitFlash-dt)}
+    const pace=config.difficulty*(1+Math.min(.55,actIndex()*.04));
+    S.spawn-=dt;if(S.spawn<=0){spawnHazard();S.spawn=rand(.7,1.25)/pace}
+    S.starSpawn-=dt;if(S.starSpawn<=0){spawnReview();S.starSpawn=rand(.9,1.5)*(actIndex()%6===2&&config.mode==='coop' ? 0.72 : 1)}
+    if(config.mode==='chaos'&&S.elapsed>=S.chatAt){triggerPoll();S.chatAt=S.elapsed+rand(50,75)}
+    if(S.pendingPoll){S.pollCountdown-=dt;$('#eventbar').textContent=`${S.pendingPoll.question} · CHAT VOTES 1 ${S.pendingPoll.one.label} / 2 ${S.pendingPoll.two.label} · ${Math.max(0,Math.ceil(S.pollCountdown))}s`;if(S.pollCountdown<=0)resolvePoll(Math.random()<.5?1:2,true)}
+    S.eventLeft-=dt;if(S.eventLeft<=0)S.event=null;
+    S.players.forEach(p=>updatePlayer(p,dt));
+    S.hazards.forEach(h=>{h.x-=h.vx*dt;h.y+=Math.sin(S.elapsed*2+h.phase)*h.vy*dt*(config.reduced?0.2:1)});S.hazards=S.hazards.filter(h=>h.x>-35);
+    for(const h of S.hazards)for(const p of S.players)if(p.active&&Math.hypot(h.x-p.x,h.y-p.y)<h.r+8)hitPlayer(p);
+    S.collectibles.forEach(c=>{c.x-=135*dt;c.y+=Math.sin(S.elapsed*3+c.phase)*10*dt*(config.reduced?0.2:1)});
+    S.comboTimer-=dt;if(S.comboTimer<=0)S.combo=0;
+    for(const c of S.collectibles)for(const p of S.players)if(p.active&&!c.got&&Math.hypot(c.x-p.x,c.y-p.y)<18+S.upgrades.magnet*3){c.got=true;S.combo++;S.comboTimer=2.6;const mult=1+Math.min(4,Math.floor((S.combo-1)/5)),points=Math.floor(100*c.value*mult*(1+S.upgrades.score*.15));S.score+=points;p.score+=points;S.stars++;S.actStars++;setAudio();if(!config.reduced)for(let i=0;i<5;i++)S.particles.push({x:c.x,y:c.y,vx:rand(-50,50),vy:rand(-50,50),life:.45,color:'#ffd447'})}
+    S.collectibles=S.collectibles.filter(c=>c.x>-20&&!c.got);
+    S.shots.forEach(b=>{b.x+=b.vx*dt;if(S.boss&&Math.hypot(S.boss.x-b.x,S.boss.y-b.y)<31){S.boss.hp-=1+S.upgrades.bomb;S.boss.hitFlash=.18;b.hit=true;S.score+=350;if(S.boss.hp<=0){S.score+=1500;S.bossesDefeated++;S.boss=null;S.toastLeft=4;$('#eventbar').textContent='PUBLISHER DEFEATED · REVIEW BOMB CERTIFIED';$('#eventbar').classList.add('show')}}});S.shots=S.shots.filter(b=>b.x<510&&!b.hit);
+    S.particles.forEach(q=>{q.x+=q.vx*dt;q.y+=q.vy*dt;q.life-=dt});S.particles=S.particles.filter(q=>q.life>0);
+    S.toastLeft-=dt;if(S.toastLeft<=0&&!S.pendingPoll)$('#eventbar').classList.remove('show');
+    if(S.players.every(p=>!p.active)){S.screen='dead';showOverlay('THE COURT RULES: TRY AGAIN','Your act checkpoint is saved. Retry this act with fresh lives, or head back to the desk.');$('#resumeBtn').textContent='RETRY CHECKPOINT';}
+    if(S.screen==='playing')draw();updateHud();
+  }
+  function finishRun(won){S.screen='result';const minutes=Math.floor(S.elapsed/60),totalActs=Math.round(S.runDuration/S.actLen),grade=S.score>24000?'A':S.score>12000?'B':'C',key=`roachSkyBest${config.duration}`;let previous=0,best=S.score;try{previous=Number(localStorage.getItem(key)||0);best=Math.max(previous,S.score);localStorage.setItem(key,String(best));localStorage.removeItem('roachSkyCourtCheckpoint')}catch(e){}const badges=[];if(S.stars>=Math.max(30,totalActs*8))badges.push('MEMORY HOARDER');if(S.bossesDefeated>=Math.ceil(totalActs*.7))badges.push('PUBLISHER’S WORST NIGHTMARE');if(S.pollsResolved>=totalActs)badges.push('CHAT’S LAWYER');if(S.cleanActs>=Math.max(2,Math.floor(totalActs/2)))badges.push('PERFECT DOCKET');const badgeText=badges.length?badges.join(' · '):'NO BADGES YET — THE COURT WILL SEE YOU AGAIN';$('#resultTitle').textContent=won?'CASE CLOSED: SHIPPED':'REVIEW COMPLETE';$('#resultText').textContent=`${minutes} minute campaign · ${S.score.toLocaleString()} review points · verdict ${grade}. ${previous<S.score?'NEW LOCAL RECORD! ':'Local best: '+best.toLocaleString()+'. '}${won?'The roach shipped a game before the publisher could bury it.':'The demo is playable. The roadmap has 47 more features.'} Badges: ${badgeText}. Created by lewisbevo12.`;$('#resumeBtn').textContent='RUN IT BACK';$('#upgradeActions').style.display='none';$('#resumeActions').style.display='flex';$('#gameOver').classList.add('show')}
+  function loop(t){if(S.screen!=='playing')return;const dt=Math.min(.04,(t-S.lastFrame)/1000||0);S.lastFrame=t;update(dt);if(S.screen==='playing')requestAnimationFrame(loop)}
+
+  function drawBg(){const e=ERA[eraIndex()],motion=config.reduced ? 0.18 : 1;ctx.fillStyle=e.sky;ctx.fillRect(0,0,480,300);
+    ctx.fillStyle=e.sun;ctx.fillRect(366,42,38,38);ctx.fillRect(358,50,54,22);ctx.fillStyle='#ffffff32';for(let i=0;i<6;i++)ctx.fillRect((i*93+S.elapsed*9*motion)%520-20,30+i*19,22,2);
+    ctx.fillStyle=e.far;for(let i=0;i<10;i++){const x=(i*70-S.elapsed*23*motion%70);const h=44+(i*31%82);ctx.fillRect(x,188-h,45,h);ctx.fillStyle=e.sky;for(let j=0;j<3;j++)ctx.fillRect(x+8+j*11,195-h,4,4);ctx.fillStyle=e.far}
+    ctx.fillStyle=e.near;for(let i=0;i<13;i++){const x=(i*48-S.elapsed*42*motion%48);const h=24+(i*17%65);ctx.fillRect(x,260-h,31,h);ctx.fillStyle=e.accent;ctx.fillRect(x+6,266-h,4,4);ctx.fillRect(x+18,266-h,4,4);ctx.fillStyle=e.near}
+    ctx.fillStyle='#171621';ctx.fillRect(0,270,480,30);ctx.fillStyle='#eeeeee18';for(let x=0;x<480;x+=22)ctx.fillRect((x-S.elapsed*50*motion%22),282,10,2);
+    ctx.fillStyle='#ffffff3a';for(let i=0;i<45;i++){const x=(i*113-S.elapsed*10*motion%480+480)%480,y=(i*67)%280;ctx.fillRect(x,y,1,1)}
+  }
+  function pixelText(t,x,y,size=8,color='#fff',align='left'){ctx.font=`bold ${size}px monospace`;ctx.textAlign=align;ctx.fillStyle='#0009';ctx.fillText(t,x+1,y+1);ctx.fillStyle=color;ctx.fillText(t,x,y)}
+  function drawPlayer(p){if(!p.active)return;const blink=!config.reduced&&p.inv>0&&Math.floor(S.elapsed*12)%2===0;if(blink)return;ctx.save();ctx.translate(p.x,p.y);if(S.event==='flip')ctx.scale(-1,1);
+    if(p.boost>.05){ctx.fillStyle='#ffd447';ctx.fillRect(-16,-3,12,6);ctx.fillStyle='#ff7a3c';ctx.fillRect(-20,-2,7,4)}
+    // office chair jetpack
+    ctx.fillStyle='#6b422d';ctx.fillRect(-9,5,16,5);ctx.fillStyle='#e8e4d8';ctx.fillRect(-8,9,14,4);ctx.fillStyle='#a8b0c9';ctx.fillRect(-3,12,3,5);ctx.fillRect(5,12,3,5);
+    // roach body and shell
+    ctx.fillStyle='#5d3524';ctx.fillRect(-9,-3,19,10);ctx.fillStyle='#9b5530';ctx.fillRect(-5,-7,13,11);ctx.fillStyle='#d78c3c';ctx.fillRect(-2,-6,7,3);ctx.fillStyle='#dcb059';ctx.fillRect(8,-5,7,6);ctx.fillStyle='#e8f3e3';ctx.fillRect(11,-5,2,2);ctx.fillStyle='#13151b';ctx.fillRect(12,-5,1,1);
+    ctx.fillStyle='#b77542';ctx.fillRect(-5,6,2,5);ctx.fillRect(0,7,2,5);ctx.fillRect(5,6,2,5);ctx.fillStyle='#dbc091';ctx.fillRect(12,-9,1,5);ctx.fillRect(15,-8,1,4);ctx.restore();
+  }
+  function drawHazard(h){ctx.save();ctx.translate(h.x,h.y);if(h.type==='stamp'){ctx.fillStyle='#b92d3c';ctx.fillRect(-15,-11,30,22);ctx.strokeStyle='#ffd7ca';ctx.lineWidth=1;ctx.strokeRect(-13,-9,26,18);pixelText('DENIED',0,2,5,'#fff','center');ctx.fillStyle='#ffba55';ctx.fillRect(-9,-15,18,4)}else if(h.type==='briefcase'){ctx.fillStyle='#76502f';ctx.fillRect(-15,-10,30,21);ctx.fillStyle='#c89755';ctx.fillRect(-4,-14,9,5);ctx.fillStyle='#1b1c25';ctx.fillRect(-13,-3,26,2);ctx.fillStyle='#f4da95';ctx.fillRect(10,-2,2,4)}else{ctx.fillStyle='#452c25';ctx.fillRect(-10,-4,20,10);ctx.fillStyle='#b37843';ctx.fillRect(-7,-8,12,8);ctx.fillStyle='#e7c065';ctx.fillRect(4,-7,5,4);ctx.fillStyle='#c39366';ctx.fillRect(-12,-10,2,6);ctx.fillRect(-14,5,5,2);ctx.fillRect(9,6,5,2)}ctx.restore()}
+  function drawStar(c){const chapter=actIndex()%6;ctx.save();ctx.translate(c.x,c.y);if(!config.reduced)ctx.rotate(Math.sin(S.elapsed*3+c.phase)*.12);
+    if(chapter===0){ctx.fillStyle='#402b27';ctx.fillRect(-9,-7,18,14);ctx.fillStyle='#a66c45';ctx.fillRect(-7,-5,14,10);ctx.fillStyle='#ffd447';ctx.fillRect(-4,-3,8,6);ctx.fillStyle='#fff0a1';ctx.fillRect(-2,-2,4,4)}
+    else if(chapter===1){ctx.strokeStyle='#ffd447';ctx.lineWidth=3;ctx.strokeRect(-8,-8,16,16);ctx.fillStyle='#fff1aa';ctx.fillRect(-2,-2,4,4);ctx.fillStyle='#64f0ef';ctx.fillRect(-11,-2,3,4);ctx.fillRect(8,-2,3,4)}
+    else if(chapter===2){ctx.fillStyle='#ff90a5';ctx.fillRect(-9,-5,7,8);ctx.fillRect(2,-5,7,8);ctx.fillRect(-7,3,5,3);ctx.fillRect(4,3,5,3);ctx.fillStyle='#ffe2a1';ctx.fillRect(-2,-2,4,4)}
+    else if(chapter===3){ctx.fillStyle='#ffd447';ctx.fillRect(-9,-7,18,12);ctx.fillRect(-6,5,4,4);ctx.fillStyle='#674b1b';ctx.fillRect(-5,-3,3,2);ctx.fillRect(2,-3,3,2);ctx.fillStyle='#fff';ctx.fillRect(-1,-3,2,2)}
+    else if(chapter===4){ctx.fillStyle='#eafaff';ctx.fillRect(-6,-9,12,18);ctx.fillStyle='#64f0ef';ctx.fillRect(-4,-7,8,3);ctx.fillStyle='#ff6f7e';ctx.fillRect(-4,-2,8,3);ctx.fillStyle='#ffd447';ctx.fillRect(-4,3,8,3)}
+    else{ctx.fillStyle='#fff1d8';ctx.fillRect(-7,-9,14,18);ctx.fillStyle='#d3484e';ctx.fillRect(-5,-5,10,3);ctx.fillRect(-5,1,10,3);ctx.fillStyle='#ffd447';ctx.fillRect(-3,-2,6,2);ctx.fillStyle='#b92d3c';ctx.fillRect(1,4,6,2)}ctx.restore()}
+  function drawBoss(){if(!S.boss)return;const b=S.boss;ctx.save();ctx.translate(b.x,b.y);if(b.hitFlash>0)ctx.globalAlpha=.5;ctx.fillStyle='#6c2333';ctx.fillRect(-31,-28,62,56);ctx.fillStyle='#df4954';ctx.fillRect(-27,-25,54,47);ctx.fillStyle='#fff0dc';ctx.fillRect(-21,-18,42,22);ctx.fillStyle='#7c1724';ctx.fillRect(-18,-13,36,3);pixelText('PUBLISHER',0,-6,5,'#7a1e25','center');ctx.fillStyle='#1c1d24';ctx.fillRect(-12,9,9,4);ctx.fillRect(5,9,9,4);ctx.fillStyle='#ffd447';ctx.fillRect(-30,-34,60,4);ctx.fillStyle='#ff464f';ctx.fillRect(-29,-33,58*(b.hp/b.max),2);ctx.restore();pixelText('BOSS',b.x, b.y-39,6,'#fff','center')}
+  function draw(){
+    const sh=S.shakeLeft>0&&!config.reduced&&config.shake?rand(-2,2):0;S.shakeLeft=Math.max(0,S.shakeLeft-.03);ctx.save();ctx.translate(sh,0);drawBg();S.collectibles.forEach(drawStar);S.hazards.forEach(drawHazard);drawBoss();
+    for(const b of S.shots){ctx.fillStyle='#fff2aa';ctx.fillRect(b.x-3,b.y-2,8,4);ctx.fillStyle='#ff8a38';ctx.fillRect(b.x-8,b.y-1,5,2)}
+    for(const q of S.particles){ctx.globalAlpha=clamp(q.life/.45,0,1);ctx.fillStyle=q.color;ctx.fillRect(q.x,q.y,2,2)}ctx.globalAlpha=1;S.players.forEach(drawPlayer);
+    const a=currentAct();ctx.fillStyle='#070812d9';ctx.fillRect(7,39,240,39);pixelText(a.tag,13,50,7,ERA[eraIndex()].accent);pixelText(a.goal,13,61,6,'#e8e5dd');pixelText(`ACT REVIEWS ${Math.min(12,S.actStars)}/12 · COMBO x${1+Math.min(4,Math.floor(Math.max(0,S.combo-1)/5))}`,13,72,6,'#ffe18d');
+    if(S.pendingPoll)pixelText('CHAT VOTE: PRESS 1 OR 2',240,88,7,'#ffeca0','center');if(S.event==='float')pixelText('CHAT RULE: FLOATY CONTROLS',240,88,7,'#ffeca0','center');if(S.event==='flip')pixelText('CHAT RULE: CONTROLS FLIPPED',240,88,7,'#ffeca0','center');
+    if(S.boss){ctx.fillStyle='#090a14c9';ctx.fillRect(317,39,156,24);pixelText('REVIEW BOMBS  X',395,50,7,'#fff','center');pixelText(`PUBLISHER HP ${S.boss.hp}/${S.boss.max}`,395,59,6,'#ff9c9c','center')}
+    ctx.restore();
+  }
+  function updateHud(){const total=Math.max(0,Math.ceil(S.runDuration-S.elapsed)),mins=Math.floor(total/60),secs=total%60;$('#hudTime').textContent=String(mins).padStart(2,'0')+':'+String(secs).padStart(2,'0');const totalActs=Math.round(S.runDuration/S.actLen);$('#hudAct').textContent=String(Math.min(totalActs,actNumber())).padStart(2,'0')+' / '+String(totalActs).padStart(2,'0');$('#hudScore').textContent=String(S.score).padStart(6,'0');$('#quotaCount').textContent=Math.min(12,S.actStars)+'/12';$('#actMeter').style.width=(clamp(actElapsed()/S.actLen,0,1)*100)+'%';const maxLives=4+Math.min(2,S.upgrades.armor);$('#hudLives').textContent=S.players.map((p,i)=>`P${i+1} ${'♥'.repeat(p.lives)}${'♡'.repeat(Math.max(0,maxLives-p.lives))}`).join('  ');$('#chatbox').style.display=config.mode==='chaos'&&config.overlay?'block':'none';}
+
+  writeSettings();
+})();
+</script>
+</body>
+</html>

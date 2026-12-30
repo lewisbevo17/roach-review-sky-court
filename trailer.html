@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A short original trailer for Roach Review: Sky Court, created by lewisbevo12.">
+  <title>Roach Review: Sky Court — Trailer</title>
+  <style>
+    :root{color-scheme:dark;--ink:#101321;--gold:#ffd447;--paper:#f2eee3;--line:#3b4051}
+    *{box-sizing:border-box}
+    body{margin:0;background:#111522;color:var(--paper);font:15px/1.5 Consolas,"Courier New",monospace;display:grid;place-items:center;min-height:100vh;padding:18px}
+    main{width:min(900px,100%);background:#191e2d;border:1px solid var(--line);padding:clamp(14px,3vw,26px);box-shadow:8px 8px 0 #0007}
+    h1{font-size:clamp(18px,3vw,26px);color:var(--gold);margin:0 0 6px}
+    p{margin:6px 0 16px;color:#cbd2df}
+    .screen{position:relative;aspect-ratio:16/9;background:#090b13;border:1px solid #51556a;overflow:hidden}
+    .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .42s linear}
+    .screen img.on{opacity:1}
+    .screen .scrim{position:absolute;inset:0;display:grid;place-items:center;background:#0709124a;transition:opacity .2s linear}
+    .screen.playing .scrim{opacity:0;pointer-events:none}
+    .screen .scrim button{font:inherit;font-weight:700;color:#171822;background:var(--gold);border:0;padding:13px 20px;cursor:pointer;box-shadow:4px 4px 0 #0008}
+    .controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:13px}
+    button,.download{font:inherit;color:var(--paper);background:#252b3a;border:1px solid #697087;padding:8px 12px;text-decoration:none;cursor:pointer}
+    button:hover,.download:hover{border-color:var(--gold)}
+    button:disabled{opacity:.55;cursor:default}
+    #status{font-size:12px;color:#b9c1d0;margin-left:auto}
+    .credit{font-size:12px;color:#c4cada;margin:15px 0 0}
+    .credit strong{color:var(--gold)}
+    audio{display:none}
+    @media(prefers-reduced-motion:reduce){.screen img,.screen .scrim{transition:none}}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>ROACH REVIEW: SKY COURT</h1>
+    <p>Original 34-second trailer. Seven quiet scene cards, one silly court, and a calm original synth bed.</p>
+    <div class="screen" id="screen" aria-label="Trailer scenes">
+      <img class="on" src="trailer-scene-01.jpg" alt="Roach Review: Sky Court title card">
+      <img src="trailer-scene-02.jpg" alt="A roach flying across platforms">
+      <img src="trailer-scene-03.jpg" alt="Streamer-led court poll with two choices">
+      <img src="trailer-scene-04.jpg" alt="Four permanent upgrade choices">
+      <img src="trailer-scene-05.jpg" alt="A publisher boss hearing">
+      <img src="trailer-scene-06.jpg" alt="Local co-op and 30, 45, or 60 minute campaigns">
+      <img src="trailer-scene-07.jpg" alt="Created by lewisbevo12 end card">
+      <div class="scrim"><button id="play">PLAY TRAILER</button></div>
+    </div>
+    <div class="controls">
+      <button id="toggle" type="button">Play</button>
+      <button id="restart" type="button">Restart</button>
+      <button id="sound" type="button" aria-pressed="true">Sound: on</button>
+      <a class="download" href="trailer.avi" download>Download video (.avi)</a>
+      <span id="status" role="status">Ready · created by lewisbevo12</span>
+    </div>
+    <audio id="music" src="trailer-music.wav" preload="none"></audio>
+    <p class="credit">Original artwork and original synthesized music. <strong>Created by lewisbevo12.</strong></p>
+  </main>
+  <script>
+    (()=>{
+      const screen=document.querySelector('#screen');
+      const slides=[...screen.querySelectorAll('img')];
+      const audio=document.querySelector('#music');
+      const playButton=document.querySelector('#play');
+      const toggle=document.querySelector('#toggle');
+      const restart=document.querySelector('#restart');
+      const sound=document.querySelector('#sound');
+      const status=document.querySelector('#status');
+      const length=33.6, step=4.8;
+      let running=false, muted=false, startAt=0, held=0, raf=0;
+      function show(time){
+        const index=Math.min(slides.length-1,Math.floor(Math.max(0,time)/step));
+        slides.forEach((slide,i)=>slide.classList.toggle('on',i===index));
+      }
+      function render(now){
+        if(!running)return;
+        const elapsed=held+(now-startAt)/1000;
+        show(elapsed);
+        if(elapsed>=length){held=length;running=false;cancelAnimationFrame(raf);screen.classList.remove('playing');toggle.textContent='Replay';audio.pause();status.textContent='Finished · created by lewisbevo12';return;}
+        raf=requestAnimationFrame(render);
+      }
+      async function begin(reset=false){
+        if(running){running=false;cancelAnimationFrame(raf);}
+        if(reset){held=0;audio.currentTime=0;show(0);}
+        if(held>=length){held=0;audio.currentTime=0;show(0);}
+        if(!muted){try{await audio.play();}catch{status.textContent='Trailer ready · use Sound to start music';}}
+        running=true;startAt=performance.now();screen.classList.add('playing');toggle.textContent='Pause';status.textContent='Playing · original calm synth';raf=requestAnimationFrame(render);
+      }
+      function pause(){if(!running)return;held+=((performance.now()-startAt)/1000);running=false;cancelAnimationFrame(raf);audio.pause();screen.classList.remove('playing');toggle.textContent='Resume';status.textContent='Paused';}
+      playButton.addEventListener('click',()=>begin(true));
+      toggle.addEventListener('click',()=>running?pause():begin());
+      restart.addEventListener('click',()=>begin(true));
+      sound.addEventListener('click',()=>{muted=!muted;audio.muted=muted;sound.textContent=muted?'Sound: off':'Sound: on';sound.setAttribute('aria-pressed',String(!muted));if(running&&!muted)audio.play().catch(()=>{});});
+      // The trailer and its original soundtrack both end after the final card.
+      document.addEventListener('keydown',event=>{if(event.code==='Space'&&event.target.tagName!=='BUTTON'&&event.target.tagName!=='A'){event.preventDefault();running?pause():begin();}});
+    })();
+  </script>
+</body>
+</html>
